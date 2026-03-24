@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEM // ACCESS RESTRICTED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-system">
+  <div class="grain intense"></div>
+
+  <main class="system-page">
+    <div class="system-container">
+      <div class="system-header">
+        <div class="system-logo">
+          <pre class="ascii-logo">
+            
+███████╗███████╗ ██████╗  ██████╗██╗███████╗████████╗██╗   ██╗
+██╔════╝██╔════╝██╔═══██╗██╔════╝██║██╔════╝╚══██╔══╝╚██╗ ██╔╝
+█████╗  ███████╗██║   ██║██║     ██║█████╗     ██║    ╚████╔╝
+██╔══╝  ╚════██║██║   ██║██║     ██║██╔══╝     ██║     ╚██╔╝
+██║     ███████║╚██████╔╝╚██████╗██║███████╗   ██║      ██║
+╚═╝     ╚══════╝ ╚═════╝  ╚═════╝╚═╝╚══════╝   ╚═╝      ╚═╝
+          </pre>
+        </div>
+        <div class="system-info">
+          <span class="info-line">SECURE SHELL v2.0.15</span>
+          <span class="info-line">Connection: ENCRYPTED</span>
+          <span class="info-line">Node: <span id="currentNode">0xF50C137Y</span></span>
+        </div>
+      </div>
+      <div class="system-terminal">
+        <div class="terminal-window">
+          <div class="terminal-chrome">
+            <div class="chrome-buttons">
+              <span class="chrome-btn red"></span>
+              <span class="chrome-btn yellow"></span>
+              <span class="chrome-btn green"></span>
+            </div>
+            <span class="chrome-title">root@fsociety ~ </span>
+          </div>
+          <div class="terminal-scroll" id="systemTerminalScroll">
+            <div class="terminal-output" id="systemTerminalOutput">
+            </div>
+            <div class="terminal-input-line active">
+              <span class="terminal-prompt">root@fsociety:~#</span>
+              <input type="text" id="systemTerminalInput" class="terminal-input" autocomplete="off" spellcheck="false">
+              <span class="cursor-blink">_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="system-sidebar">
+        <div class="sidebar-panel">
+          <h4 class="panel-title">SYSTEM STATUS</h4>
+          <div class="status-grid">
+            <div class="status-item">
+              <span class="status-icon active"></span>
+              <span class="status-name">Kernel</span>
+            </div>
+            <div class="status-item">
+              <span class="status-icon active"></span>
+              <span class="status-name">Network</span>
+            </div>
+            <div class="status-item">
+              <span class="status-icon active"></span>
+              <span class="status-name">Encryption</span>
+            </div>
+            <div class="status-item">
+              <span class="status-icon warning"></span>
+              <span class="status-name">Firewall</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <h4 class="panel-title">ACTIVE PROCESSES</h4>
+          <div class="process-list" id="processList">
+            <div class="process-item">
+              <span class="process-pid">1337</span>
+              <span class="process-name">tor_daemon</span>
+              <span class="process-cpu">2.3%</span>
+            </div>
+            <div class="process-item">
+              <span class="process-pid">1984</span>
+              <span class="process-name">encrypt_service</span>
+              <span class="process-cpu">1.1%</span>
+            </div>
+            <div class="process-item">
+              <span class="process-pid">2049</span>
+              <span class="process-name">node_monitor</span>
+              <span class="process-cpu">4.7%</span>
+            </div>
+            <div class="process-item">
+              <span class="process-pid">4096</span>
+              <span class="process-name">fsociety_core</span>
+              <span class="process-cpu">8.2%</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-panel">
+          <h4 class="panel-title">COMMAND HISTORY</h4>
+          <div class="history-list" id="historyList">
+          </div>
+        </div>
+      </div>
+      <div class="system-footer">
+        <div class="footer-info">
+          <span class="footer-item">PID: <span id="sessionPid">----</span></span>
+          <span class="footer-item">TTY: pts/0</span>
+          <span class="footer-item">SHELL: /bin/bash</span>
+        </div>
+        <div class="footer-time" id="systemTime"></div>
+      </div>
+    </div>
+    <div class="hidden-layer" id="hiddenLayer">
+      <div class="hidden-content">
+        <div class="hidden-message">
+          <p class="glitch-text" data-text="YOU ARE NOT IN CONTROL">YOU ARE NOT IN CONTROL</p>
+          <p class="sub-message">never were.</p>
+        </div>
+        <div class="hidden-data">
+          <div class="data-stream" id="dataStream"></div>
+        </div>
+        <div class="hidden-quote">
+          <p>"The world is a dangerous place, Elliot, not because of those who do evil, but because of those who look on and do nothing."</p>
+        </div>
+        <button class="hidden-close" id="hiddenClose">[RETURN TO SHELL]</button>
+      </div>
+    </div>
+  </main>
+  <div id="signalInterrupt" class="signal-interrupt hidden"></div>
+  <a href="/" class="back-link">&lt; exit</a>
+  <script src="/system.js" ></script>
+  <script src="/effects.js"></script>
+</body>
+</html>

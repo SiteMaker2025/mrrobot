@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR. ROBOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="preloader" class="preloader">
+    <div class="boot-sequence">
+      <div class="boot-line">[INIT] loading kernel...</div>
+      <div class="boot-line">[OK] memory allocated</div>
+      <div class="boot-line">[OK] network interface up</div>
+      <div class="boot-line">[OK] secure protocols enabled</div>
+      <div class="boot-line">[OK] anonymous routing active</div>
+      <div class="boot-line signal-ready">[READY] signal established</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">MR.ROBOT</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link active" data-index="00">root</a>
+      <a href="/network.html" class="nav-link" data-index="01">network</a>
+      <a href="/mind.html" class="nav-link" data-index="02">mind</a>
+      <a href="/system.html" class="nav-link nav-hidden" data-index="??">???</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">SECURE</span>
+    </div>
+  </nav>
+
+  <div class="grain"></div>
+
+  <section id="hero" class="section hero">
+    <div class="hero-content">
+      <div class="glitch-container">
+        <div class="hero-silhouette" id="heroSilhouette"></div>
+      </div>
+      <h1 class="hero-title glitch" data-text="MR. ROBOT">MR. ROBOT</h1>
+      <p class="hero-subtitle typewriter" id="heroSubtitle"></p>
+      <div class="coordinates">
+        <span>40.7128° N</span>
+        <span class="separator">//</span>
+        <span>74.0060° W</span>
+      </div>
+    </div>
+    <div class="scan-line"></div>
+  </section>
+
+  <section class="section network-section" id="networkSection">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">NETWORK</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="network-content">
+      <div class="network-visual">
+        <canvas id="networkCanvas"></canvas>
+      </div>
+      <div class="network-stats">
+        <div class="stat-item">
+          <span class="stat-label">nodes</span>
+          <span class="stat-value" id="nodeCount">active</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">connections</span>
+          <span class="stat-value">unstable</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">control</span>
+          <span class="stat-value">distributed</span>
+        </div>
+      </div>
+    </div>
+    <div class="network-quote">
+      <p>"People always told me growing up that it's never about the destination. It's about the journey. But what if the destination is you?"</p>
+      <span class="quote-author">— Elliot Alderson</span>
+    </div>
+  </section>
+
+  <section id="control-section" class="section control-preview">
+    <div class="section-header">
+      <span class="section-index">02</span>
+      <h2 class="section-title">CONTROL</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="control-content">
+      <div class="os-interface">
+        <div class="os-window" id="window1">
+          <div class="window-header">
+            <span class="window-title">data_stream.log</span>
+            <div class="window-controls">
+              <span class="window-btn minimize"></span>
+              <span class="window-btn maximize"></span>
+              <span class="window-btn close"></span>
+            </div>
+          </div>
+          <div class="window-content">
+            <div class="log-line">[2015.09.23] E Corp data breach initiated</div>
+            <div class="log-line">[2015.09.24] Financial records encrypted</div>
+            <div class="log-line">[2015.09.25] Consumer debt erased: $1.2T</div>
+            <div class="log-line highlight">[CURRENT] System monitoring active...</div>
+          </div>
+        </div>
+        <div class="os-window" id="window2">
+          <div class="window-header">
+            <span class="window-title">access_control.sys</span>
+            <div class="window-controls">
+              <span class="window-btn minimize"></span>
+              <span class="window-btn maximize"></span>
+              <span class="window-btn close"></span>
+            </div>
+          </div>
+          <div class="window-content">
+            <div class="access-grid">
+              <div class="access-item">
+                <span class="access-icon"></span>
+                <span class="access-label">data flows</span>
+                <span class="access-status active">ACTIVE</span>
+              </div>
+              <div class="access-item">
+                <span class="access-icon"></span>
+                <span class="access-label">systems monitored</span>
+                <span class="access-status">47 NODES</span>
+              </div>
+              <div class="access-item">
+                <span class="access-icon"></span>
+                <span class="access-label">access layered</span>
+                <span class="access-status warning">RESTRICTED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="control-quote">
+        <p>"Is any of it real? I mean, look at this. Look at it! A world built on fantasy. Synthetic emotions in the form of pills."</p>
+        <span class="quote-author">- Elliot Alderson</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="perception-section" class="section perception-preview">
+    <div class="section-header">
+      <span class="section-index">03</span>
+      <h2 class="section-title">PERCEPTION</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="perception-content">
+      <div class="perception-visual">
+        <div class="face-glitch">
+          <div class="face-layer layer-1"></div>
+          <div class="face-layer layer-2"></div>
+          <div class="face-layer layer-3"></div>
+        </div>
+      </div>
+      <div class="perception-stats">
+        <div class="stat-item">
+          <span class="stat-label">reality:</span>
+          <span class="stat-value glitch-text" data-text="fragmented">fragmented</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">identity:</span>
+          <span class="stat-value warning">uncertain</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">signal:</span>
+          <span class="stat-value error">unstable</span>
+        </div>
+      </div>
+      <div class="perception-quote">
+        <p>"I'm crazy. I have to be crazy because that was crazy, but I can't be crazy because I just said I was crazy, and if I was really crazy I'd think I was totally sane."</p>
+        <span class="quote-author">- Elliot Alderson</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="access-section" class="section access-section">
+    <div class="access-content">
+      <div class="access-message">
+        <span class="blink">_</span>
+        <span class="access-text typewriter" id="accessText"></span>
+      </div>
+      <div class="access-prompt hidden" id="accessPrompt">
+        <span class="prompt-symbol">&gt;</span>
+        <input type="text" id="accessInput" class="access-input" placeholder="enter command..." autocomplete="off">
+      </div>
+      <div class="access-hint">
+        <span>Press</span>
+        <kbd>~</kbd>
+        <span>or type</span>
+        <code>:root</code>
+        <span>to access hidden layer</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <span class="footer-logo">[fsociety]</span>
+        <span class="footer-tagline">our democracy has been hacked</span>
+      </div>
+      <div class="footer-center">
+        <span class="footer-signal">signal: <span class="signal-status">encrypted</span></span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-timestamp" id="timestamp"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="terminal" class="terminal hidden">
+    <div class="terminal-header">
+      <span class="terminal-title">root@fsociety:~#</span>
+      <button class="terminal-close" id="terminalClose">x</button>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="terminal-output" id="terminalOutput">
+        <div class="terminal-line">&gt; boot_sequence --silent</div>
+        <div class="terminal-line success">[OK] interface loaded</div>
+        <div class="terminal-line success">[OK] secure shell enabled</div>
+        <div class="terminal-line success">[OK] anonymous routing active</div>
+        <div class="terminal-line">&gt; connecting...</div>
+        <div class="terminal-line success">[OK] tunnel established</div>
+        <div class="terminal-line">&nbsp;</div>
+        <div class="terminal-line">Type <span class="cmd">help</span> for available commands.</div>
+      </div>
+      <div class="terminal-input-line">
+        <span class="terminal-prompt">&gt;</span>
+        <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <div id="signalInterrupt" class="signal-interrupt hidden"></div>
+
+  <script src="/main.js" type="module"></script>
+  <script src="/terminal.js" type="module"></script>
+  <script src="/effects.js" type="module"></script>
+</body>
+</html>

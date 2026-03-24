@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NETWORK // MR. ROBOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-network">
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">MR.ROBOT</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link" data-index="00">root</a>
+      <a href="/network.html" class="nav-link active" data-index="01">network</a>
+      <a href="/mind.html" class="nav-link" data-index="02">mind</a>
+      <a href="/system.html" class="nav-link nav-hidden" data-index="??">???</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">SCANNING</span>
+    </div>
+  </nav>
+
+  <!-- Grain Overlay -->
+  <div class="grain"></div>
+
+  <!-- Main Network Visualization -->
+  <main class="network-page">
+    <div class="network-header">
+      <div class="page-title-container">
+        <span class="page-index">01</span>
+        <h1 class="page-title glitch" data-text="NETWORK">NETWORK</h1>
+      </div>
+      <p class="page-description">fsociety distributed network topology / real-time node monitoring</p>
+    </div>
+
+    <div class="network-main">
+      <div class="network-graph-container">
+        <canvas id="networkGraph"></canvas>
+        <div class="network-overlay">
+          <div class="overlay-corner top-left"></div>
+          <div class="overlay-corner top-right"></div>
+          <div class="overlay-corner bottom-left"></div>
+          <div class="overlay-corner bottom-right"></div>
+        </div>
+      </div>
+
+      <div class="network-sidebar">
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">ACTIVE NODES</h3>
+          <div class="node-list" id="nodeList">
+            <!-- Nodes populated by JS -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">NETWORK STATUS</h3>
+          <div class="network-status-grid">
+            <div class="status-row">
+              <span class="status-label">total_nodes:</span>
+              <span class="status-value" id="totalNodes">0</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">active_connections:</span>
+              <span class="status-value" id="activeConnections">0</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">avg_latency:</span>
+              <span class="status-value" id="avgLatency">-- ms</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">encrypted_traffic:</span>
+              <span class="status-value success">100%</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">threat_level:</span>
+              <span class="status-value warning" id="threatLevel">ELEVATED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-title">KNOWN TARGETS</h3>
+          <div class="targets-list">
+            <div class="target-item">
+              <span class="target-name">E Corp HQ</span>
+              <span class="target-status compromised">COMPROMISED</span>
+            </div>
+            <div class="target-item">
+              <span class="target-name">Steel Mountain</span>
+              <span class="target-status compromised">COMPROMISED</span>
+            </div>
+            <div class="target-item">
+              <span class="target-name">AllSafe</span>
+              <span class="target-status offline">OFFLINE</span>
+            </div>
+            <div class="target-item">
+              <span class="target-name">Dark Army</span>
+              <span class="target-status active">ACTIVE</span>
+            </div>
+            <div class="target-item">
+              <span class="target-name">Deus Group</span>
+              <span class="target-status monitoring">MONITORING</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="network-footer">
+      <div class="network-console">
+        <div class="console-header">
+          <span class="console-title">network_monitor.log</span>
+        </div>
+        <div class="console-body" id="networkConsole">
+          <div class="console-line">[2015.09.23 03:14:07] fsociety node cluster initialized</div>
+          <div class="console-line">[2015.09.23 03:14:08] Tor routing established</div>
+          <div class="console-line">[2015.09.23 03:14:09] Signal encryption: AES-256</div>
+          <div class="console-line success">[2015.09.23 03:14:10] All nodes reporting green</div>
+        </div>
+      </div>
+
+      <div class="network-info">
+        <div class="info-block">
+          <span class="info-label">Protocol:</span>
+          <span class="info-value">TOR / I2P</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Encryption:</span>
+          <span class="info-value">AES-256-GCM</span>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Exit Node:</span>
+          <span class="info-value" id="exitNode">rotating...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- fsociety Quote -->
+    <div class="page-quote">
+      <p>"We are fsociety. We are finally awake. We are finally free. We will not be stopped. We will not be silenced. Our democracy has been hacked."</p>
+    </div>
+  </main>
+
+  <!-- Node Info Popup -->
+  <div id="nodePopup" class="node-popup hidden">
+    <div class="popup-header">
+      <span class="popup-title">NODE INFO</span>
+      <button class="popup-close">&times;</button>
+    </div>
+    <div class="popup-content">
+      <div class="popup-row">
+        <span class="popup-label">node_id:</span>
+        <span class="popup-value" id="popupNodeId">--</span>
+      </div>
+      <div class="popup-row">
+        <span class="popup-label">status:</span>
+        <span class="popup-value" id="popupStatus">--</span>
+      </div>
+      <div class="popup-row">
+        <span class="popup-label">latency:</span>
+        <span class="popup-value" id="popupLatency">--</span>
+      </div>
+      <div class="popup-row">
+        <span class="popup-label">uptime:</span>
+        <span class="popup-value" id="popupUptime">--</span>
+      </div>
+      <div class="popup-row">
+        <span class="popup-label">location:</span>
+        <span class="popup-value" id="popupLocation">--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Terminal Overlay -->
+  <div id="terminal" class="terminal hidden">
+    <div class="terminal-header">
+      <span class="terminal-title">root@fsociety:~#</span>
+      <button class="terminal-close" id="terminalClose">x</button>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="terminal-output" id="terminalOutput">
+        <div class="terminal-line">&gt; boot_sequence --silent</div>
+        <div class="terminal-line success">[OK] interface loaded</div>
+        <div class="terminal-line success">[OK] secure shell enabled</div>
+        <div class="terminal-line success">[OK] anonymous routing active</div>
+        <div class="terminal-line">&gt; connecting...</div>
+        <div class="terminal-line success">[OK] tunnel established</div>
+        <div class="terminal-line">&nbsp;</div>
+        <div class="terminal-line">Type <span class="cmd">help</span> for available commands.</div>
+      </div>
+      <div class="terminal-input-line">
+        <span class="terminal-prompt">&gt;</span>
+        <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <div id="signalInterrupt" class="signal-interrupt hidden"></div>
+
+  <script src="/main.js" type="module"></script>
+  <script src="/network.js" type="module"></script>
+  <script src="/terminal.js" type="module"></script>
+  <script src="/effects.js" type="module"></script>
+</body>
+</html>
